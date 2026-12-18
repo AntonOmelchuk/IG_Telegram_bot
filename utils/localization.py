@@ -1,3 +1,4 @@
+import re
 from datetime import timezone, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -13,6 +14,7 @@ from config import EVENT_EMOJIS, USERS_PATH
 
 DEFAULT_TIMEZONE = "Europe/Kyiv"
 REMINDER_MINUTES = list(range(5, 61, 5))
+QUEEN_ANT_NAME = re.compile(r"\b(?:queen(?:[\s-]*ant)?|qa|aq|ant)\b", re.IGNORECASE)
 
 
 TEXTS = {
@@ -232,7 +234,7 @@ def get_tz_keyboard(user_id: int, user_code: str = None) -> InlineKeyboardMarkup
 def get_event_emoji(title: str = "", event_type: str = "") -> str:
     text = f"{title} {event_type}".lower()
 
-    if "qa" in text or "queen" in text or "ant" in text:
+    if QUEEN_ANT_NAME.search(text.replace("_", " ")):
         return EVENT_EMOJIS["qa"]
     if "core" in text:
         return EVENT_EMOJIS["core"]
